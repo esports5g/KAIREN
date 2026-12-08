@@ -19,8 +19,66 @@
 
 <section class="section company" id="company"><div class="wrap"><div><div class="eyebrow">Company</div><h2>Company profile</h2></div><dl><div><dt>Registered name</dt><dd>KAIREN株式会社</dd></div><div><dt>English name</dt><dd>KAIREN Co., Ltd.</dd></div><div><dt>Established</dt><dd>November 11, 2026</dd></div><div><dt>Capital</dt><dd>JPY 5,000,000</dd></div><div><dt>Head office</dt><dd>11-7 Akashicho, Chuo-ku, Tokyo 104-0044, Japan</dd></div><div><dt>Corporate number</dt><dd>4010001270554</dd></div><div><dt>Website</dt><dd><a href="https://kairen.net">https://kairen.net</a></dd></div><div><dt>Email</dt><dd><a href="mailto:info@kairen.net">info@kairen.net</a></dd></div></dl></div></section>
 
-<section class="contact" id="contact"><div class="wrap contactlayout"><div><div class="eyebrow">Contact</div><h2>Contact us</h2><p>Please contact us about educational partnerships, study support or business inquiries.</p><div class="contactlinks"><a class="button" href="mailto:info@kairen.net">info@kairen.net <span aria-hidden="true">→</span></a></div></div><form action="mailto:info@kairen.net" enctype="text/plain" id="inquiry" method="post"><input name="lang" type="hidden" value="en"/><div class="fieldgrid"><label><span>Name (required)</span><input autocomplete="name" maxlength="100" name="name" required=""/></label><label><span>Company / school</span><input autocomplete="organization" maxlength="150" name="organization"/></label></div><label><span>Email (required)</span><input autocomplete="email" maxlength="254" name="email" required="" type="email"/></label><label><span>Message (required)</span><textarea maxlength="3000" name="message" required="" rows="5"></textarea></label><div aria-hidden="true" class="trap"><label>Website<input autocomplete="off" name="website" tabindex="-1"/></label></div><p class="fineprint">We use your information to respond to your inquiry. Please do not send passport numbers or other sensitive information.</p><label class="consent"><input name="consent" required="" type="checkbox" value="yes"/><span><a href="privacy-en.html">Privacy policy</a> <span>— I agree (required)</span></span></label><button class="button" type="submit">Open email app →</button><p class="fineprint" id="formstatus" role="status">This button opens your email application. Review the message and send it from there.</p></form></div></section>
+<section class="contact" id="contact"><div class="wrap contactlayout"><div><div class="eyebrow">Contact</div><h2>Contact us</h2><p>Please contact us about educational partnerships, study support or business inquiries.</p><div class="contactlinks"><a class="button" href="mailto:info@kairen.net">info@kairen.net <span aria-hidden="true">→</span></a></div></div><form action="https://olivebison65.sakura.ne.jp/kairen-inquiry.php" id="inquiry" method="post"><input name="lang" type="hidden" value="en"/><div class="fieldgrid"><label><span>Name (required)</span><input autocomplete="name" maxlength="100" name="name" required=""/></label><label><span>Company / school</span><input autocomplete="organization" maxlength="150" name="organization"/></label></div><label><span>Email (required)</span><input autocomplete="email" maxlength="254" name="email" required="" type="email"/></label><label><span>Message (required)</span><textarea maxlength="3000" name="message" required="" rows="5"></textarea></label><div aria-hidden="true" class="trap"><label>Website<input autocomplete="off" name="website" tabindex="-1"/></label></div><p class="fineprint">We use your information to respond to your inquiry. Please do not send passport numbers or other sensitive information.</p><label class="consent"><input name="consent" required="" type="checkbox" value="yes"/><span><a href="privacy-en.html">Privacy policy</a> <span>— I agree (required)</span></span></label><button class="button" type="submit">Send inquiry →</button><p class="fineprint">Send your inquiry directly from this form.</p><p class="fineprint" id="formstatus" role="status" hidden></p></form></div></section>
 </main>
 <footer><div class="wrap"><a href="#top"><img alt="KAIREN" src="kairen-logo.png"/></a><span class="copyright">© KAIREN Co., Ltd.</span><a href="#top">Back to top ↑</a><a href="privacy-en.html">Privacy policy</a><a href="photos-en.html">Photo credits</a></div></footer>
-<script>(function(){const form=document.getElementById('inquiry'),status=document.getElementById('formstatus'),lang=document.documentElement.lang;form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const body=[(lang==='ja'?'お名前: ':'Name: ')+d.get('name'),(lang==='ja'?'所属: ':'Organization: ')+d.get('organization'),'Email: '+d.get('email'),'',d.get('message')].join('\n');location.href='mailto:info@kairen.net?subject='+encodeURIComponent(lang==='ja'?'ウェブサイトからのお問い合わせ':'Website inquiry')+'&body='+encodeURIComponent(body);status.textContent=lang==='ja'?'メールアプリで内容をご確認の上、送信してください。':'Review and send the message in your email application.';});})();</script>
+<script>
+(function () {
+  const form = document.getElementById('inquiry');
+  const status = document.getElementById('formstatus');
+  const button = form.querySelector('button[type="submit"]');
+  const ja = document.documentElement.lang === 'ja';
+  const messages = ja ? {
+    sending: '送信中です…',
+    sent: 'お問い合わせを送信しました。',
+    invalid: '入力内容をご確認ください。',
+    limited: '時間をおいて再度お試しください。',
+    unavailable: '送信を確認できませんでした。時間をおいてお試しいただくか、info@kairen.net に直接メールをお送りください。'
+  } : {
+    sending: 'Sending…',
+    sent: 'Your inquiry has been sent.',
+    invalid: 'Please check the form and try again.',
+    limited: 'Please wait a while before trying again.',
+    unavailable: 'We could not confirm your submission. Please try again later or email info@kairen.net directly.'
+  };
+  const show = code => {
+    status.textContent = Object.prototype.hasOwnProperty.call(messages, code) ? messages[code] : messages.unavailable;
+    status.hidden = false;
+  };
+  const url = new URL(location.href);
+  const returned = url.searchParams.get('inquiry');
+  if (url.hash === '#contact' && ['sent', 'invalid', 'limited', 'unavailable'].includes(returned)) {
+    show(returned);
+    url.searchParams.delete('inquiry');
+    history.replaceState(history.state, '', url);
+  }
+
+  if (typeof fetch !== 'function' || typeof FormData !== 'function') return;
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    show('sending');
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        credentials: 'omit',
+        body: new FormData(form)
+      });
+      const result = await response.json();
+      if (response.ok && result.success === true) {
+        form.reset();
+        show('sent');
+      } else {
+        show(['invalid', 'limited'].includes(result.code) ? result.code : 'unavailable');
+      }
+    } catch {
+      show('unavailable');
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+</script>
 </body></html>
