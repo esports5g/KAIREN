@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 
 <html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="KAIREN株式会社は国際人材交流と教育事業支援を軸に、世界と日本の教育機関をつなぎます。" name="description"/><title>KAIREN株式会社 | 人をつなぎ、未来をひらく。</title><link href="kairen-icon.svg" rel="icon" type="image/svg+xml"/><link rel="stylesheet" href="site.css"/>
+<script src="navigation.js" defer></script>
 </head>
 <body>
-<header class="header"><div class="wrap"><a aria-label="KAIREN株式会社 トップ" class="brand" href="#top"><img alt="KAIREN" src="kairen-logo.png"/><small>株式会社</small></a><nav aria-label="メインメニュー"><a href="#about">企業理念</a><a href="#services">事業内容</a><a href="#partners">教育連携</a><a href="#company">会社概要</a><a class="navcontact" href="#contact">お問い合わせ</a><a aria-label="Switch to English" href="en.html" hreflang="en" id="language">EN</a></nav></div></header>
+<header class="header"><div class="wrap"><a aria-label="KAIREN株式会社 トップ" class="brand" href="./"><img alt="KAIREN" src="kairen-logo.png"/><small>株式会社</small></a><button type="button" class="menu-toggle" hidden aria-label="メインメニュー" aria-controls="site-menu" aria-expanded="false"><span aria-hidden="true"></span></button><nav id="site-menu" aria-label="メインメニュー"><a href="#about">企業理念</a><a href="#services">事業内容</a><a href="#partners">教育連携</a><a href="#company">会社概要</a><a class="navcontact" href="#contact">お問い合わせ</a><a aria-label="Switch to English" href="en.html" hreflang="en" id="language">EN</a></nav></div></header>
 <main id="top" tabindex="-1">
 <section class="hero"><div class="wrap"><div><div class="eyebrow">Connecting Talent</div><h1>人をつなぎ、<br/><span>未来をひらく。</span></h1><p class="english">Connecting Talent, Opening Futures.</p><p class="intro">国際人材交流と教育事業支援を軸に、<br/>世界と日本の教育機関をつなぎ、<br/>一人ひとりの可能性を広げます。</p><a class="button" href="#services">事業内容を見る <span aria-hidden="true">→</span></a></div><div class="hero-art hero-with-photo"><figure class="stockphoto hero-photo" data-photo-source="https://www.pexels.com/photo/students-walking-on-the-campus-7972653/"><picture><source type="image/webp" srcset="campus-640.webp 640w, campus-1280.webp 1280w" sizes="(max-width: 52rem) 85vw, (max-width: 86rem) 42vw, 37rem"/><img alt="キャンパスで交流する学生" decoding="async" loading="eager" onerror="this.hidden=true;this.parentElement.classList.add('photo-unavailable')" referrerpolicy="no-referrer" src="campus-960.jpg" fetchpriority="high"/></picture><figcaption>イメージ画像</figcaption></figure><img alt="KAIREN ロゴ" class="hero-original" src="kairen-logo.png"/><small>OPENING FUTURES</small></div></div></section>
 
@@ -43,6 +44,7 @@
   };
   const show = code => {
     status.textContent = Object.prototype.hasOwnProperty.call(messages, code) ? messages[code] : messages.unavailable;
+    status.dataset.state = code;
     status.hidden = false;
   };
   const url = new URL(location.href);

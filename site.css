@@ -89,6 +89,36 @@ nav a {
 nav a:hover, footer a:hover { text-decoration: underline; }
 nav .navcontact { color: white; background: var(--deep); border-radius: 2rem; padding: .4rem 1rem; }
 #language { justify-content: center; min-width: 2.75rem; padding: .15rem .5rem; color: var(--green); }
+nav a[aria-current="location"] { color: var(--green); box-shadow: inset 0 -2px var(--green); }
+nav .navcontact[aria-current="location"] { background: var(--lime); color: var(--deep); box-shadow: none; }
+.menu-toggle {
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--white);
+  color: var(--deep);
+  cursor: pointer;
+}
+.menu-toggle span,
+.menu-toggle span::before,
+.menu-toggle span::after {
+  display: block;
+  width: 1.2rem;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.menu-toggle span { position: relative; }
+.menu-toggle span::before,
+.menu-toggle span::after { content: ""; position: absolute; left: 0; }
+.menu-toggle span::before { transform: translateY(-.35rem); }
+.menu-toggle span::after { transform: translateY(.35rem); }
+.menu-toggle[aria-expanded="true"] span { background: transparent; }
+.menu-toggle[aria-expanded="true"] span::before { transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg); }
 
 .hero {
   overflow: hidden;
@@ -366,6 +396,12 @@ form .consent { display: flex; align-items: flex-start; min-height: 2.75rem; pad
 input[type="checkbox"] { accent-color: var(--green); width: 1.25rem; height: 1.25rem; flex: none; margin: .15rem .6rem .15rem 0; }
 .consent a { color: var(--green); }
 form .button { justify-self: start; }
+form .button:disabled { opacity: .65; cursor: wait; }
+form #formstatus { padding: .8rem 1rem; border-radius: .45rem; background: #f0efe6; color: var(--ink); }
+form #formstatus[data-state="sent"] { background: var(--mist); color: var(--deep); }
+form #formstatus[data-state="invalid"],
+form #formstatus[data-state="limited"],
+form #formstatus[data-state="unavailable"] { background: #f6ebe1; color: #6e3620; }
 
 footer {
   background: var(--paper);
@@ -441,6 +477,44 @@ footer a[aria-current="page"] { color: var(--green); text-decoration: underline;
     margin-left: max(6vw, calc(env(safe-area-inset-left, 0px) + .75rem));
     margin-right: max(6vw, calc(env(safe-area-inset-right, 0px) + .75rem));
   }
+}
+@media (max-width: 46rem) {
+  .header.has-menu .wrap {
+    display: flex;
+    min-height: 3.75rem;
+    padding: .35rem 0;
+  }
+  .header.has-menu .menu-toggle { display: grid; }
+  .header.has-menu nav {
+    position: absolute;
+    z-index: 6;
+    top: 100%;
+    left: 0;
+    right: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .45rem;
+    max-height: 70vh;
+    max-height: 70dvh;
+    padding: .8rem 6vw 1.05rem;
+    padding-left: max(6vw, calc(env(safe-area-inset-left, 0px) + .75rem));
+    padding-right: max(6vw, calc(env(safe-area-inset-right, 0px) + .75rem));
+    overflow: auto;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: 0 .8rem 1.4rem #152b251f;
+  }
+  .header.has-menu nav a { min-height: 3rem; }
+}
+@media (max-width: 46rem) and (min-height: 31rem) {
+  .header.has-menu { position: -webkit-sticky; position: sticky; }
+  .header.has-menu ~ main,
+  .header.has-menu ~ main section[id] {
+    scroll-margin-top: 4.65rem;
+    scroll-margin-top: calc(4.65rem + env(safe-area-inset-top, 0px));
+  }
+}
+@media (max-width: 46rem) and (max-height: 30.99rem) {
+  .header.has-menu { position: relative; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .button, nav .navcontact, .equal-school-link { transition: background-color .18s ease, border-color .18s ease; }
